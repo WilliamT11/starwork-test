@@ -1,0 +1,361 @@
+{
+	"info": {
+		"_postman_id": "7133e0d2-37f0-440a-9ca7-2d2b95b99fec",
+		"name": "StarWallet API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14456924"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains access token\", function () {\r",
+									"    pm.expect(jsonData).to.have.property(\"data\");\r",
+									"    pm.expect(jsonData.data).to.have.property(\"accessToken\");\r",
+									"});\r",
+									"\r",
+									"if (jsonData.data && jsonData.data.accessToken) {\r",
+									"    pm.environment.set(\"access_token\", jsonData.data.accessToken);\r",
+									"    console.log(\"Token saved:\", jsonData.data.accessToken);\r",
+									"} else {\r",
+									"    console.log(\"Token NOT found in response\");\r",
+									"}\r",
+									"\r",
+									"if (jsonData.data && jsonData.data.id) {\r",
+									"    pm.environment.set(\"user_id\", jsonData.data.id);\r",
+									"    pm.environment.set(\"user_email\", jsonData.data.email);\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"robertwilliamt11@gmail.com\",\r\n  \"password\": \"123456\",\r\n  \"lang\": \"en\",\r\n  \"connectId\": \"string\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/v3/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v3",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forget Password",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const json = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response contains correct structure\", function () {\r",
+									"    pm.expect(json).to.have.property(\"message\");\r",
+									"    pm.expect(json).to.have.property(\"data\");\r",
+									"    pm.expect(json).to.have.property(\"statusCode\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Forgot password success\", function () {\r",
+									"    pm.expect(json.statusCode).to.equal(200);\r",
+									"    pm.expect(json.data).to.be.true;\r",
+									"    pm.expect(json.message).to.be.a(\"string\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"robertwilliamt11@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/v3/auth/forgot-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v3",
+								"auth",
+								"forgot-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Profile contains expected fields\", function () {\r",
+									"    pm.expect(jsonData.data.user).to.have.property(\"id\");\r",
+									"    pm.expect(jsonData.data.user).to.have.property(\"email\");\r",
+									"    pm.expect(jsonData.data.user).to.have.property(\"userName\");\r",
+									"    pm.expect(jsonData.data.user).to.have.property(\"phoneNumber\");\r",
+									"    \r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/v3/user/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v3",
+								"user",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Token Info",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"jsonData.data.forEach((asset, index) => {\r",
+									"    pm.test(`Asset #${index} has required fields`, function () {\r",
+									"        pm.expect(asset).to.have.property(\"tokenId\");\r",
+									"        pm.expect(asset).to.have.property(\"tokenName\");\r",
+									"        pm.expect(asset).to.have.property(\"tokenSymbol\");\r",
+									"    });\r",
+									"\r",
+									"    if (asset.balance !== undefined) {\r",
+									"        pm.test(`Asset #${index} balance is string`, function () {\r",
+									"            pm.expect(asset.balance).to.be.a(\"string\");\r",
+									"            pm.expect(asset.balance).to.match(/^\\d+(\\.\\d+)?$/);\r",
+									"        });\r",
+									"    }\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/v3/user-token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v3",
+								"user-token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transaction History",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"let json = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response has expected structure\", function () {\r",
+									"    pm.expect(json).to.have.property(\"data\");\r",
+									"    pm.expect(json.data).to.have.property(\"rows\").that.is.an(\"array\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Count is valid number\", () => {\r",
+									"    pm.expect(json.data.count).to.be.a(\"number\");\r",
+									"});\r",
+									"\r",
+									"json.data.rows.forEach((tx, index) => {\r",
+									"    pm.test(`Transaction #${index} - has required fields`, function () {\r",
+									"        pm.expect(tx).to.have.property(\"transactionId\");\r",
+									"        pm.expect(tx).to.have.property(\"kind\");\r",
+									"        pm.expect(tx).to.have.property(\"type\");\r",
+									"        pm.expect(tx).to.have.property(\"amount\");\r",
+									"        pm.expect(tx).to.have.property(\"currency\");\r",
+									"        pm.expect(tx).to.have.property(\"status\");\r",
+									"        pm.expect(tx).to.have.property(\"createdAt\");\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`Transaction #${index} - transactionId is string`, () => {\r",
+									"        pm.expect(tx.transactionId).to.be.a(\"string\");\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`Transaction #${index} - amount is numeric string`, () => {\r",
+									"        pm.expect(tx.amount).to.be.a(\"string\");\r",
+									"        pm.expect(tx.amount).to.match(/^\\d+(\\.\\d+)?$/);\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`Transaction #${index} - transactionFee is numeric string`, () => {\r",
+									"        pm.expect(tx.transactionFee).to.be.a(\"string\");\r",
+									"        pm.expect(tx.transactionFee).to.match(/^\\d+(\\.\\d+)?$/);\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`Transaction #${index} - createdAt is valid ISO date`, () => {\r",
+									"        const date = new Date(tx.createdAt);\r",
+									"        pm.expect(date.toString()).not.to.equal(\"Invalid Date\");\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`Transaction #${index} - status is valid`, () => {\r",
+									"        pm.expect([\"success\", \"pending\", \"failed\"]).to.include(tx.status);\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`Transaction #${index} - type is valid`, () => {\r",
+									"        pm.expect([\"credit\", \"debit\"]).to.include(tx.type);\r",
+									"    });\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/v3/transaction/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v3",
+								"transaction",
+								"list"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

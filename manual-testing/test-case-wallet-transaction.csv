@@ -1,0 +1,42 @@
+v2.id,title,description,preconditions,postconditions,tags,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_type,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,parameters,is_muted
+,,,,,,,,,,,,,,,,,,,,3,,"Wallet Transaction",1
+16,"Transaction History List",,"User is logged in",,,high,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Navigate to dashboard""
+2. ""Click more button""
+3. ""Click history button""
+","1. ""Dashboard page loads successfully""
+2. ""Modal menu appears""
+3. ""Transaction history page appears""
+","1. """"
+2. """"
+3. """"
+",,,3,,"Wallet Transaction",,,no
+19,"Search Transaction",,"* User is logged in
+* User have min 1 transaction",,,high,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Navigate to history""
+2. ""Use search bar, input transaction ID or amount""
+","1. ""History page appears""
+2. ""Matching transactions shown""
+","1. """"
+2. """"
+",,,3,,"Wallet Transaction",,,no
+17,"Transaction Detail",,"* User is logged in
+* User have min 1 transaction",,,high,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Navigate to History""
+2. ""Click the first transaction item""
+3. ""Validate detail fields""
+","1. ""History page loads successfully""
+2. ""Transaction detail page appears""
+3. ""Shows correct:\n\n* Transaction ID\n* Date\/time\n* Amount\n* Fees\n* Sender\/Receiver\n* Status""
+","1. """"
+2. """"
+3. """"
+",,,3,,"Wallet Transaction",,,no
+18,"Filter by Category",,"* User is logged in
+* User have min 1 transaction",,,high,normal,functional,positive,is-not-automated,actual,no,e2e,classic,"1. ""Navigate to History""
+2. ""Click filter button""
+3. ""Select 'Reward' filter -> Click apply button""
+","1. ""History page appears""
+2. ""Time and category appear""
+3. ""Only Reward transaction show""
+","1. """"
+2. """"
+3. """"
+",,,3,,"Wallet Transaction",,,no

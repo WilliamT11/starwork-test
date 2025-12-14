@@ -1,0 +1,133 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+10,"View Asset Overview","Asset Management",2,"Robert William",21814,Passed,"2025-12-13 12:44:45","1. Navigate to dashboard
+2. Observe Total Assets
+3. Scroll token list
+4. Click See All Tokens button
+","1. 
+2. 
+3. 
+4. 
+","1. Dashboard page loads successfully
+2. The total balance value appears correctly
+3. Token appears complete & correct
+4. The token list page appears
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. Dashboard page loads successfully
+2. The total balance value appears correctly
+3. Token appears complete & correct
+4. The token list page appears",,,High,Normal,Manual,Functional,,false,
+11,"Send Token","Asset Management",2,"Robert William",3000,Blocked,"2025-12-13 12:55:41","1. Navigate to Dashboard
+2. Click Send button
+3. Enter valid recipient wallet address
+4. Select network
+5. Enter valid amount
+6. Click Submit button
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+","1. Dashboard page loads successfully
+2. Send page opens without error message
+3. System accepts the wallet address format
+4. Network list appears
+5. System accepts the number format
+6. System processes request
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+5. Untested
+6. Untested
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. ","Same with send token case",,High,Normal,Manual,Functional,,false,
+12,"Receive Token","Asset Management",2,"Robert William",15778,Passed,"2025-12-13 12:45:42","1. Navigate to dashboard
+2. Click Receive button
+3. Click Copy Address button
+4. Scan QR using another device
+","1. 
+2. 
+3. 
+4. 
+","1. Dashboard page loads successfully
+2. QR code + wallet address appears
+3. Address successfully copied
+4. Wallet address matches real user address
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. Dashboard page loads successfully
+2. QR code + wallet address appears
+3. Address successfully copied
+4. Wallet address matches real user address",,,High,Normal,Manual,Functional,,false,
+13,"Top Up","Asset Management",2,"Robert William",346000,Blocked,"2025-12-13 12:52:16","1. Navigate to dashboard
+2. Click Top up button
+3. Select method
+4. Enter valid amount
+5. Click submit button
+","1. 
+2. 
+3. 
+4. 
+5. 
+","1. Dashboard page loads successfully
+2. Top-up options appear
+3. Form detail appears
+4. System accepts the number format
+5. System processes request and balance increases after payment is confirmed
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+5. Untested
+","1. 
+2. 
+3. 
+4. 
+5. ","Phone number verification cannot be completed.
+OTP is not received on user's phone number.
+Unable to proceed with MIP process.",,High,Normal,Manual,Functional,,false,
+14,"Swap Token","Asset Management",2,"Robert William",11000,Blocked,"2025-12-13 12:55:55","1. Navigate to dashboard
+2. Click swap button
+3. Select from token
+4. Select to token
+5. Enter valid swap amount
+6. Click Swap button
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+","1. Dashboard page loads successfully
+2. Swap page opens
+3. Token list appears
+4. Token list appears
+5. System calculate conversion + fees
+6. System processes request and balance updated
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+5. Untested
+6. Untested
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. ","Same with send token case",,High,Normal,Manual,Functional,,false,
+15,"Send Attempt Without MIP","Asset Management",2,"Robert William",36000,Blocked,"2025-12-13 12:56:14","1. Click send button
+","1. 
+","1. System display error
+","1. Untested
+","1. ","Same with send token case",,High,Normal,Manual,Functional,,false,

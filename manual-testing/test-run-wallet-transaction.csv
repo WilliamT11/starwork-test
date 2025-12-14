@@ -1,0 +1,63 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+16,"Transaction History List","Wallet Transaction",3,"Robert William",21467,Passed,"2025-12-13 12:57:21","1. Navigate to dashboard
+2. Click more button
+3. Click history button
+","1. 
+2. 
+3. 
+","1. Dashboard page loads successfully
+2. Modal menu appears
+3. Transaction history page appears
+","1. Passed
+2. Passed
+3. Passed
+","1. Dashboard page loads successfully
+2. Modal menu appears
+3. Transaction history page appears",,,High,Normal,Manual,Functional,,false,
+19,"Search Transaction","Wallet Transaction",3,"Robert William",53000,Failed,"2025-12-13 13:02:35","1. Navigate to history
+2. Use search bar, input transaction ID or amount
+","1. 
+2. 
+","1. History page appears
+2. Matching transactions shown
+","1. Passed
+2. Failed
+","1. History page appears
+2. ","Can't search transaction id",,High,Normal,Manual,Functional,,false,
+17,"Transaction Detail","Wallet Transaction",3,"Robert William",162760,Passed,"2025-12-13 13:00:08","1. Navigate to History
+2. Click the first transaction item
+3. Validate detail fields
+","1. 
+2. 
+3. 
+","1. History page loads successfully
+2. Transaction detail page appears
+3. Shows correct:
+
+* Transaction ID
+* Date/time
+* Amount
+* Fees
+* Sender/Receiver
+* Status
+","1. Passed
+2. Passed
+3. Passed
+","1. History page loads successfully
+2. Transaction detail page appears
+3. Shows correct",,,High,Normal,Manual,Functional,,false,
+18,"Filter by Category","Wallet Transaction",3,"Robert William",19253,Passed,"2025-12-13 13:00:38","1. Navigate to History
+2. Click filter button
+3. Select 'Reward' filter -> Click apply button
+","1. 
+2. 
+3. 
+","1. History page appears
+2. Time and category appear
+3. Only Reward transaction show
+","1. Passed
+2. Passed
+3. Passed
+","1. History page appears
+2. Time and category appear
+3. Only Reward transaction show",,,High,Normal,Manual,Functional,,false,

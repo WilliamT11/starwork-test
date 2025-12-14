@@ -1,0 +1,194 @@
+case_id,title,suite,suite_id,assignee,time_spent_ms,status,finish_time,steps,steps_input_data,steps_expected_result,steps_status,steps_comments,comment,stacktrace,priority,severity,automation,type,tags,is_muted,case_parameter
+3,"Register with valid data",Authentication,1,"Robert William",58413,Passed,"2025-12-13 12:39:58","1. Navigate to register page
+2. Enter valid username
+3. Enter valid email address
+4. Enter valid otp code
+5. Enter valid phone number
+6. Enter valid pin
+7. Enter confirm pin
+8. Enter referral code
+9. Click register button
+","1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+","1. Page loads successfully
+2. Username field accepts text
+3. Email is accepted and format is valid
+4. OTP is accepted
+5. System accepts the number format
+6. Pin must 6 digit only
+7. Confirm pin matches
+8. Referral code is accepted
+9. System processes request
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+5. Passed
+6. Passed
+7. Passed
+8. Passed
+9. Passed
+","1. Page loads successfully
+2. Username field accepts text
+3. Email is accepted and format is valid
+4. OTP is accepted
+5. System accepts the number format
+6. Pin must 6 digit only
+7. Confirm pin matches
+8. Referral code is accepted
+9. System processes request",,,High,Normal,Manual,Functional,,false,
+4,"Register with duplicate email",Authentication,1,"Robert William",2000,Passed,"2025-12-13 12:40:03","1. Navigate to register page
+2. Enter existing email
+3. Fill remaining valid fields
+4. Click register button
+","1. 
+2. 
+3. 
+4. 
+","1. Page loads successfully
+2. Format is valid
+3. Fields accepted
+4. System validate submission and display error
+","1. Untested
+2. Untested
+3. Untested
+4. Untested
+","1. 
+2. 
+3. 
+4. ",,,High,Normal,Manual,Functional,,false,
+4,"Register with duplicate email",Authentication,1,"Robert William",0,Retest,"2025-12-13 12:40:44","1. Navigate to register page
+2. Enter existing email
+3. Fill remaining valid fields
+4. Click register button
+","1. 
+2. 
+3. 
+4. 
+","1. Page loads successfully
+2. Format is valid
+3. Fields accepted
+4. System validate submission and display error
+",,,,,High,Normal,Manual,Functional,,false,
+4,"Register with duplicate email",Authentication,1,"Robert William",25032,Passed,"2025-12-13 12:41:10","1. Navigate to register page
+2. Enter existing email
+3. Fill remaining valid fields
+4. Click register button
+","1. 
+2. 
+3. 
+4. 
+","1. Page loads successfully
+2. Format is valid
+3. Fields accepted
+4. System validate submission and display error
+","1. Passed
+2. Passed
+3. Passed
+4. Passed
+","1. Page loads successfully
+2. Format is valid
+3. Fields accepted
+4. System validate submission and display error",,,High,Normal,Manual,Functional,,false,
+8,"Register with invalid email format",Authentication,1,"Robert William",3774,Passed,"2025-12-13 12:41:14","1. Navigate to register page
+2. Enter invalid email format
+3. Click register button
+","1. 
+2. robert.com, 1234, robert@
+3. 
+","1. Page loads successfully
+2. Systen validate email format
+3. System display error
+","1. Untested
+2. Untested
+3. Untested
+","1. 
+2. 
+3. ",,,High,Normal,Manual,Functional,,false,
+8,"Register with invalid email format",Authentication,1,"Robert William",0,Retest,"2025-12-13 12:41:20","1. Navigate to register page
+2. Enter invalid email format
+3. Click register button
+","1. 
+2. robert.com, 1234, robert@
+3. 
+","1. Page loads successfully
+2. Systen validate email format
+3. System display error
+",,,,,High,Normal,Manual,Functional,,false,
+8,"Register with invalid email format",Authentication,1,"Robert William",21071,Passed,"2025-12-13 12:41:42","1. Navigate to register page
+2. Enter invalid email format
+3. Click register button
+","1. 
+2. robert.com, 1234, robert@
+3. 
+","1. Page loads successfully
+2. Systen validate email format
+3. System display error
+","1. Passed
+2. Passed
+3. Passed
+","1. Page loads successfully
+2. Systen validate email format
+3. System display error",,,High,Normal,Manual,Functional,,false,
+5,"Login with valid email",Authentication,1,"Robert William",21252,Passed,"2025-12-13 12:42:02","1. Navigate to Login page
+2. Enter valid email
+3. Click login button
+","1. 
+2. 
+3. 
+","1. Login page loads successfully
+2. Email format is valid and accepted
+3. System processes request and redirect to PIN input page
+","1. Passed
+2. Passed
+3. Passed
+","1. Login page loads successfully
+2. Email format is valid and accepted
+3. System processes request and redirect to PIN input page",,,High,Normal,Manual,Functional,,false,
+6,"Login with invalid email format",Authentication,1,"Robert William",22422,Passed,"2025-12-13 12:42:26","1. Navigate to Login page
+2. Enter invalid email format
+3. Click Login button
+","1. 
+2. robert.com, 1234, robert@
+3. 
+","1. Page loads successfully
+2. Systen validate email format
+3. System display error
+","1. Passed
+2. Passed
+3. Passed
+","1. Page loads successfully
+2. Systen validate email format
+3. System display error",,,High,Normal,Manual,Functional,,false,
+7,"Login with Email not registered",Authentication,1,"Robert William",16812,Passed,"2025-12-13 12:42:44","1. Navigate to login page
+2. Enter an email not registered
+3. Click login button
+","1. 
+2. 
+3. 
+","1. Page loads successfully
+2. System accepts input
+3. System displays error
+","1. Passed
+2. Passed
+3. Passed
+","1. Page loads successfully
+2. System accepts input
+3. System displays error",,,High,Normal,Manual,Functional,,false,
+9,"PIN: with valid pin",Authentication,1,"Robert William",22392,Passed,"2025-12-13 12:43:08","1. Navigate to PIN page
+2. Enter PIN
+","1. 
+2. 
+","1. Page loads successfully
+2. System accepts the PIN input and validates
+","1. Passed
+2. Passed
+","1. Page loads successfully
+2. System accepts the PIN input and validates",,,High,Normal,Manual,Functional,,false,
